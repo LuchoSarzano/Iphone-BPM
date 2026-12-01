@@ -438,10 +438,11 @@ details.detalle-cambios { margin: 4px 0; font-size: 13px; }
 .recep-portada > .buscador { z-index: 10; }
 @media (max-width: 767.98px) { .recep-portada .pastillas { flex-wrap: nowrap; gap: 8px; } .recep-portada .pastilla { font-size: .85rem; padding: 7px 11px; } }
 
-.prueba-cinta{position:fixed;right:12px;bottom:12px;z-index:900;background:#E26EE5;color:#211951;font:600 12px/1.2 Figtree,system-ui,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(33,25,81,.25);display:flex;gap:10px;align-items:center}
-.prueba-cinta button{all:unset;cursor:pointer;text-decoration:underline}
+.prueba-cinta{margin:28px auto 8px;padding:0 16px;max-width:640px;text-align:center;color:#8a85a3;font:500 12px/1.5 Figtree,system-ui,sans-serif;display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center}
+.prueba-cinta button{all:unset;cursor:pointer;text-decoration:underline;color:#B44DB8}
+.ingreso-caja .prueba-cinta{margin-top:18px}
+@media (max-width:991.98px){.contenido>.prueba-cinta{margin:-56px auto calc(84px + env(safe-area-inset-bottom,0px))}}
 @media print{.prueba-cinta{display:none}}
-@media (max-width:767.98px){.prueba-cinta{bottom:84px;right:8px;font-size:11px}.contenido{padding-bottom:150px !important}}
 </style>
 </head>
 <body>
@@ -2321,7 +2322,8 @@ document.addEventListener('click', e => {
   const c = document.createElement('div'); c.className = 'prueba-cinta';
   c.innerHTML = '<span>Versión de prueba · los datos quedan en este navegador</span><button type="button">Empezar de cero</button>';
   const bt = c.querySelector('button'); bt.onclick = () => { if (bt.dataset.seguro) return SERVIDOR.borrar(); bt.dataset.seguro = '1'; bt.textContent = 'Tocá de nuevo para borrar todo'; setTimeout(() => { delete bt.dataset.seguro; bt.textContent = 'Empezar de cero'; }, 4000); };
-  document.body.appendChild(c);
+  const ubicar = () => { const d = document.querySelector('.contenido') || document.querySelector('.ingreso-caja') || document.body; if (c.parentElement !== d || d.lastElementChild !== c) d.appendChild(c); };
+  ubicar(); new MutationObserver(ubicar).observe(document.getElementById('app') || document.body, { childList: true });
 })();
 </script>
 <script>arrancar();</script>
